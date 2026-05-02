@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova 星運娛樂城 - 大廳 / 近期遊戲 / 頭像選擇</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;
+background:radial-gradient(ellipse at center bottom,#D32F2F 0%,#B71C1C 40%,#7B0000 100%);
+min-height:100vh;color:#fff;position:relative}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars::before{content:'';position:absolute;inset:0;
+background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.8) 0%,transparent 100%),
+radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,.6) 0%,transparent 100%),
+radial-gradient(1.5px 1.5px at 50% 10%,rgba(255,255,255,.9) 0%,transparent 100%),
+radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,.5) 0%,transparent 100%),
+radial-gradient(1px 1px at 90% 80%,rgba(255,255,255,.7) 0%,transparent 100%);
+animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.4}100%{opacity:1}}
+.app{max-width:430px;margin:0 auto;position:relative;z-index:1;padding-top:44px;padding-bottom:60px}
+
+/* 頂部導航 */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(0,0,0,.3)}
+.user-info{display:flex;align-items:center;gap:8px}
+.avatar-btn{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#FFD54F,#FF8F00);
+display:flex;align-items:center;justify-content:center;border:2px solid #FFD54F;cursor:pointer;overflow:hidden}
+.avatar-btn svg{width:22px;height:22px;fill:#fff}
+.username{font-size:14px;font-weight:600}
+.vip{font-size:11px;color:#FFD54F}
+.balance{background:rgba(0,0,0,.4);border-radius:20px;padding:6px 14px;font-size:13px;color:#FFD54F;font-weight:600;display:flex;align-items:center;gap:4px}
+
+/* Banner */
+.banner{margin:12px 16px;border-radius:12px;overflow:hidden;height:140px;
+background:linear-gradient(135deg,#880E4F,#4A148C);display:flex;align-items:center;justify-content:center;
+color:rgba(255,255,255,.4);font-size:14px;flex-direction:column;gap:6px}
+.banner svg{width:40px;height:40px;fill:rgba(255,255,255,.25)}
+
+/* 分類 Tab */
+.cat-tabs{display:flex;gap:0;padding:0 16px;margin-top:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cat-tab{padding:10px 16px;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;
+border-bottom:2px solid transparent;font-weight:500;transition:all .2s}
+.cat-tab.active{color:#FFD54F;border-bottom-color:#FFD54F;font-weight:700}
+
+/* 近期遊戲區塊 */
+.recent-section{background:rgba(0,0,0,.15);border-radius:12px;margin:12px 16px;padding:14px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.section-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
+.section-title svg{width:18px;height:18px}
+.section-title.gold{color:#FFD54F}
+.section-title.gold svg{fill:#FFD54F}
+.section-more{font-size:12px;color:rgba(255,255,255,.4);cursor:pointer}
+.recent-games{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.recent-games::-webkit-scrollbar{display:none}
+.recent-game{flex-shrink:0;width:80px;text-align:center;cursor:pointer}
+.recent-game .thumb{width:80px;height:80px;border-radius:10px;overflow:hidden;
+display:flex;align-items:center;justify-content:center;margin-bottom:4px;
+border:2px solid rgba(255,215,0,.3)}
+.recent-game .rname{font-size:10px;color:rgba(255,255,255,.7)}
+
+/* 遊戲區塊 */
+.section{padding:16px}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.game-card{border-radius:10px;overflow:hidden;position:relative;aspect-ratio:1;cursor:pointer;transition:transform .2s}
+.game-card:hover{transform:scale(1.05)}
+.game-card .game-thumb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.game-card .game-thumb svg{width:36px;height:36px;fill:rgba(255,255,255,.9)}
+.game-card .game-name{position:absolute;bottom:0;left:0;right:0;padding:4px 6px;font-size:10px;font-weight:600;
+background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:center}
+
+/* 底部 Tab Bar */
+.tab-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:430px;display:flex;
+background:rgba(0,0,0,.85);border-top:1px solid rgba(255,255,255,.08);z-index:50}
+.tab-item{flex:1;padding:8px 0;text-align:center;cursor:pointer}
+.tab-item svg{width:22px;height:22px;fill:rgba(255,255,255,.4);margin-bottom:2px}
+.tab-item .tlabel{font-size:10px;color:rgba(255,255,255,.4)}
+.tab-item.active svg{fill:#FFD54F}
+.tab-item.active .tlabel{color:#FFD54F}
+
+/* 頭像選擇 Overlay */
+.avatar-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);
+display:none;align-items:center;justify-content:center}
+.avatar-overlay.show{display:flex}
+.avatar-card{width:360px;background:linear-gradient(180deg,#2D1B3D,#1A1025);border-radius:16px;
+border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.avatar-header{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);
+display:flex;align-items:center;justify-content:space-between}
+.avatar-header h3{font-size:16px;font-weight:700}
+.avatar-close{width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.1);
+color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.avatar-current{padding:20px;text-align:center}
+.big-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 8px;
+background:linear-gradient(135deg,#FFD54F,#FF8F00);display:flex;align-items:center;justify-content:center;
+border:3px solid #FFD54F;overflow:hidden}
+.big-avatar svg{width:44px;height:44px;fill:#fff}
+.hint{font-size:12px;color:rgba(255,255,255,.4)}
+.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 20px}
+.avatar-option{width:64px;height:64px;border-radius:50%;cursor:pointer;display:flex;align-items:center;
+justify-content:center;border:2px solid rgba(255,255,255,.15);transition:all .2s;margin:0 auto;overflow:hidden}
+.avatar-option:hover{border-color:#FFD54F;transform:scale(1.1)}
+.avatar-option.selected{border-color:#FFD54F;box-shadow:0 0 12px rgba(255,215,0,.4)}
+.avatar-option svg{width:36px;height:36px}
+.avatar-confirm{margin:12px 20px 20px;padding:12px;border-radius:50px;border:none;width:calc(100% - 40px);
+font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#FF8F00,#F57F17);cursor:pointer;text-align:center}
+.avatar-confirm:hover{filter:brightness(1.1)}
+
+/* Demo 控制 */
+.demo-panel{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(0,0,0,.9);
+padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:center}
+.demo-btn{padding:6px 12px;border-radius:8px;border:none;font-size:11px;font-weight:600;
+cursor:pointer;color:#fff;background:rgba(255,255,255,.15)}
+.demo-btn:hover{background:rgba(255,255,255,.25)}
+.demo-btn.active{background:#FF8F00}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="demo-panel">
+  <button class="demo-btn active" id="btnLobby" onclick="showView('lobby')">大廳（近期遊戲）</button>
+  <button class="demo-btn" id="btnAvatar" onclick="showView('avatar')">更換頭像</button>
+</div>
+<div class="app">
+  <div class="top-bar">
+    <div class="user-info">
+      <div class="avatar-btn" id="mainAvatar" onclick="showView('avatar')">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div><div class="username">玩家A</div><div class="vip">VIP 5</div></div>
+    </div>
+    <div class="balance">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="10" fill="none" stroke="#FFD54F" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFD54F">$</text></svg>
+      128,500
+    </div>
+  </div>
+  <div class="banner">
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 10h2v2H6zm0 4h8v2H6zm10 0h2v2h-2zm-6-4h8v2h-8z"/></svg>
+    活動 Banner
+  </div>
+  <div class="cat-tabs">
+    <div class="cat-tab active">全部</div>
+    <div class="cat-tab">熱門</div>
+    <div class="cat-tab">老虎機</div>
+    <div class="cat-tab">棋牌</div>
+    <div class="cat-tab">捕魚</div>
+  </div>
+  <!-- 近期遊戲 -->
+  <div style="padding:12px 16px 0">
+    <div class="recent-section" id="recentSection">
+      <div class="section-header">
+        <div class="section-title gold">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          近期遊戲
+        </div>
+      </div>
+      <div class="recent-games" id="recentGames"></div>
+    </div>
+  </div>
+  <!-- 近期爆獎 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title" style="color:#FF6D00">
+        <svg viewBox="0 0 24 24" style="fill:#FF6D00"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>
+        近期爆獎
+      </div>
+      <div class="section-more">查看更多 ›</div>
+    </div>
+    <div class="game-grid" id="hotGames"></div>
+  </div>
+  <!-- 最受歡迎 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title" style="color:#FFC107">
+        <svg viewBox="0 0 24 24" style="fill:#FFC107"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        最受歡迎
+      </div>
+      <div class="section-more">查看更多 ›</div>
+    </div>
+    <div class="game-grid" id="popularGames"></div>
+  </div>
+</div>
+
+<!-- 頭像選擇 -->
+<div class="avatar-overlay" id="avatarOverlay">
+  <div class="avatar-card">
+    <div class="avatar-header">
+      <h3>更換頭像</h3>
+      <button class="avatar-close" onclick="showView('lobby')">✕</button>
+    </div>
+    <div class="avatar-current">
+      <div class="big-avatar" id="previewAvatar">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div class="hint">選擇你喜歡的頭像</div>
+    </div>
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <button class="avatar-confirm" onclick="confirmAvatar()">確認更換</button>
+  </div>
+</div>
+
+<!-- 底部 Tab -->
+<div class="tab-bar">
+  <div class="tab-item active">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <div class="tlabel">大廳</div>
+  </div>
+  <div class="tab-item">
+    <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg>
+    <div class="tlabel">活動</div>
+  </div>
+  <div class="tab-item">
+    <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+    <div class="tlabel">儲值</div>
+  </div>
+  <div class="tab-item">
+    <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+    <div class="tlabel">公會</div>
+  </div>
+  <div class="tab-item">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    <div class="tlabel">我的</div>
+  </div>
+</div>
+
+<script>
+const gameData=[
+  {name:'甜蜜聖誕',bg:'#C62828',icon:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'},
+  {name:'財神到',bg:'#E65100',icon:'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'},
+  {name:'龍虎鬥',bg:'#4A148C',icon:'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6 18 6.67 18 7.5 17.33 9 16.5 9z'},
+  {name:'水果派對',bg:'#1B5E20',icon:'M17.21 9l-4.38-6.56c-.19-.28-.51-.42-.83-.42-.32 0-.64.14-.83.43L6.79 9H2c-.55 0-1 .45-1 1 0 .09.01.18.04.27l2.54 9.27c.23.84 1 1.46 1.92 1.46h13c.92 0 1.69-.62 1.93-1.46l2.54-9.27L22 10c0-.55-.45-1-1-1h-3.79zM9 9l3-4.4L15 9H9zm3 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z'},
+  {name:'黃金礦工',bg:'#FF6F00',icon:'M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z'},
+  {name:'海洋之星',bg:'#01579B',icon:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'},
+  {name:'幸運七',bg:'#880E4F',icon:'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v4h-2V7h6v2z'},
+  {name:'麻將大師',bg:'#1A237E',icon:'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z'},
+  {name:'捕魚達人',bg:'#004D40',icon:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z'}
+];
+
+const avatarSVGs=[
+  {fill:'#E91E63',d:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'},
+  {fill:'#9C27B0',d:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'},
+  {fill:'#2196F3',d:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'},
+  {fill:'#4CAF50',d:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'},
+  {fill:'#FF9800',d:'M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z'},
+  {fill:'#00BCD4',d:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'},
+  {fill:'#F44336',d:'M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z'},
+  {fill:'#795548',d:'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z'}
+];
+
+let selectedAvatarIdx=0;
+
+function renderGames(cid,games){
+  const c=document.getElementById(cid);
+  c.innerHTML=games.map(g=>`<div class="game-card"><div class="game-thumb" style="background:${g.bg}">
+    <svg viewBox="0 0 24 24" style="width:36px;height:36px;fill:rgba(255,255,255,.9)"><path d="${g.icon}"/></svg>
+  </div><div class="game-name">${g.name}</div></div>`).join('');
+}
+
+function renderRecent(){
+  const c=document.getElementById('recentGames');
+  c.innerHTML=gameData.slice(0,6).map(g=>`<div class="recent-game">
+    <div class="thumb" style="background:${g.bg}"><svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:rgba(255,255,255,.9)"><path d="${g.icon}"/></svg></div>
+    <div class="rname">${g.name}</div></div>`).join('');
+}
+
+function renderAvatars(){
+  const grid=document.getElementById('avatarGrid');
+  grid.innerHTML=avatarSVGs.map((a,i)=>`<div class="avatar-option ${i===0?'selected':''}" onclick="selectAvatar(this,${i})">
+    <svg viewBox="0 0 24 24" style="fill:${a.fill}"><path d="${a.d}"/></svg></div>`).join('');
+}
+
+function selectAvatar(el,idx){
+  document.querySelectorAll('.avatar-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedAvatarIdx=idx;
+  const a=avatarSVGs[idx];
+  document.getElementById('previewAvatar').innerHTML=`<svg viewBox="0 0 24 24" style="fill:${a.fill}"><path d="${a.d}"/></svg>`;
+}
+
+function confirmAvatar(){
+  const a=avatarSVGs[selectedAvatarIdx];
+  document.getElementById('mainAvatar').innerHTML=`<svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:${a.fill}"><path d="${a.d}"/></svg>`;
+  showView('lobby');
+}
+
+function showView(view){
+  document.getElementById('avatarOverlay').classList.toggle('show',view==='avatar');
+  document.getElementById('btnLobby').classList.toggle('active',view==='lobby');
+  document.getElementById('btnAvatar').classList.toggle('active',view==='avatar');
+}
+
+renderGames('hotGames',gameData.slice(0,6));
+renderGames('popularGames',gameData.slice(3,9));
+renderRecent();
+renderAvatars();
+</script>
+</body>
+</html>

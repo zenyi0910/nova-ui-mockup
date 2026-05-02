@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova 星運娛樂城 - UI 示意圖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;
+background:radial-gradient(ellipse at center bottom,#D32F2F 0%,#B71C1C 40%,#7B0000 100%);
+min-height:100vh;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;padding:40px 20px}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars::before{content:'';position:absolute;inset:0;
+background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.8) 0%,transparent 100%),
+radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,.6) 0%,transparent 100%),
+radial-gradient(1.5px 1.5px at 50% 10%,rgba(255,255,255,.9) 0%,transparent 100%),
+radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,.5) 0%,transparent 100%),
+radial-gradient(1px 1px at 90% 80%,rgba(255,255,255,.7) 0%,transparent 100%);
+animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.4}100%{opacity:1}}
+.container{position:relative;z-index:1;max-width:430px;width:100%;text-align:center}
+h1{font-size:28px;font-weight:800;background:linear-gradient(180deg,#FFD700,#B8860B);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.subtitle{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:32px}
+.card{display:block;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);
+border-radius:16px;padding:20px;margin-bottom:16px;text-decoration:none;color:#fff;
+transition:all .3s;cursor:pointer}
+.card:hover{background:rgba(0,0,0,.5);border-color:rgba(255,215,0,.3);transform:translateY(-2px)}
+.card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+margin:0 auto 12px}
+.card-icon svg{width:28px;height:28px;fill:#fff}
+.card-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.card-desc{font-size:12px;color:rgba(255,255,255,.5)}
+.footer{font-size:11px;color:rgba(255,255,255,.3);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="container">
+  <h1>Nova 星運娛樂城</h1>
+  <div class="subtitle">UI 示意圖 Demo</div>
+  <a class="card" href="jackpot-notification.html">
+    <div class="card-icon" style="background:linear-gradient(135deg,#D32F2F,#880E4F)">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <div class="card-title">大獎通知</div>
+    <div class="card-desc">4 級通知卡片（精選/豪氣/傳奇/彩金）+ 設定開關 + 金幣噴射</div>
+  </a>
+  <a class="card" href="lobby.html">
+    <div class="card-icon" style="background:linear-gradient(135deg,#FF8F00,#F57F17)">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </div>
+    <div class="card-title">大廳 / 近期遊戲 / 頭像選擇</div>
+    <div class="card-desc">近期遊戲區塊 + 遊戲網格 + 會員更換大頭像功能</div>
+  </a>
+  <div class="footer">Nova 星運娛樂城 UI Mockup — 基於 ClickUp 已完成 Tasks</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova 星運娛樂城 - 大獎通知 v2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;
+background:radial-gradient(ellipse at center bottom,#D32F2F 0%,#B71C1C 40%,#7B0000 100%);
+min-height:100vh;overflow-x:hidden;color:#fff;position:relative}
+
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars::before,.stars::after{content:'';position:absolute;inset:0;
+background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.8) 0%,transparent 100%),
+radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,.6) 0%,transparent 100%),
+radial-gradient(1.5px 1.5px at 50% 10%,rgba(255,255,255,.9) 0%,transparent 100%),
+radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,.5) 0%,transparent 100%),
+radial-gradient(1px 1px at 90% 80%,rgba(255,255,255,.7) 0%,transparent 100%);
+animation:twinkle 3s ease-in-out infinite alternate}
+.stars::after{animation-delay:1.5s;opacity:.6}
+@keyframes twinkle{0%{opacity:.4}100%{opacity:1}}
+
+.sunburst{position:fixed;bottom:-20%;left:50%;transform:translateX(-50%);
+width:150vw;height:80vh;pointer-events:none;z-index:0;
+background:conic-gradient(from 0deg,transparent 0deg,rgba(255,213,79,.08) 5deg,transparent 10deg,
+transparent 20deg,rgba(255,213,79,.06) 25deg,transparent 30deg,
+transparent 40deg,rgba(255,213,79,.08) 45deg,transparent 50deg,
+transparent 60deg,rgba(255,213,79,.05) 65deg,transparent 70deg,
+transparent 80deg,rgba(255,213,79,.07) 85deg,transparent 90deg);
+animation:rotateSun 60s linear infinite}
+@keyframes rotateSun{to{transform:translateX(-50%) rotate(360deg)}}
+
+.app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
+
+/* 頂部導航 */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(0,0,0,.3)}
+.user-info{display:flex;align-items:center;gap:8px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#FFD54F,#FF8F00);
+display:flex;align-items:center;justify-content:center;border:2px solid #FFD54F;overflow:hidden}
+.avatar svg{width:22px;height:22px;fill:#fff}
+.username{font-size:14px;font-weight:600}
+.vip{font-size:11px;color:#FFD54F}
+.balance{background:rgba(0,0,0,.4);border-radius:20px;padding:6px 14px;font-size:13px;color:#FFD54F;font-weight:600;
+display:flex;align-items:center;gap:4px}
+.balance svg{width:14px;height:14px;fill:#FFD54F}
+
+/* 遊戲區域 */
+.game-area{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.game-placeholder{width:100%;aspect-ratio:16/10;border-radius:16px;background:rgba(0,0,0,.4);
+border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:8px;color:rgba(255,255,255,.3)}
+.game-placeholder svg{width:48px;height:48px;fill:rgba(255,255,255,.2)}
+
+/* === 大獎通知卡片 === */
+.jackpot-notification{position:fixed;top:80px;right:-400px;width:340px;border-radius:12px;
+overflow:hidden;z-index:100;transition:right .5s cubic-bezier(.22,1,.36,1);
+box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 60px rgba(255,215,0,.15)}
+.jackpot-notification.show{right:16px}
+
+.jackpot-notification.selected{background:linear-gradient(135deg,#1565C0 0%,#0D47A1 50%,#1A237E 100%);
+border:1px solid rgba(100,181,246,.4)}
+.jackpot-notification.noble{background:linear-gradient(135deg,#FF8F00 0%,#F57F17 50%,#E65100 100%);
+border:1px solid rgba(255,213,79,.6)}
+.jackpot-notification.legendary{background:linear-gradient(135deg,#6A1B9A 0%,#4A148C 40%,#311B92 100%);
+border:1px solid rgba(206,147,216,.5)}
+.jackpot-notification.jackpot{background:linear-gradient(135deg,#D32F2F 0%,#B71C1C 40%,#880E4F 100%);
+border:1px solid rgba(255,138,128,.5)}
+
+.jackpot-notification.noble::before,.jackpot-notification.legendary::before,.jackpot-notification.jackpot::before{
+content:'';position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.15) 50%,transparent 100%);
+animation:shimmer 2s ease-in-out infinite}
+.jackpot-notification.legendary::before{animation-duration:1.5s;background:linear-gradient(90deg,transparent 0%,rgba(255,215,0,.2) 50%,transparent 100%)}
+.jackpot-notification.jackpot::before{animation-duration:1.2s;background:linear-gradient(90deg,transparent 0%,rgba(255,215,0,.25) 50%,transparent 100%)}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.notif-content{position:relative;z-index:1;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.notif-avatar{width:48px;height:48px;border-radius:50%;flex-shrink:0;
+background:linear-gradient(135deg,#FFD54F,#FF8F00);display:flex;align-items:center;justify-content:center;
+border:2px solid rgba(255,255,255,.5);overflow:hidden}
+.notif-avatar svg{width:28px;height:28px;fill:#fff}
+.notif-info{flex:1;min-width:0}
+.notif-player{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.notif-player .name{font-size:14px;font-weight:700}
+.notif-player .vip-badge{font-size:10px;background:rgba(255,215,0,.3);color:#FFD54F;
+padding:1px 6px;border-radius:8px;font-weight:600}
+.notif-game{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.notif-game svg{width:14px;height:14px;fill:rgba(255,255,255,.6)}
+.notif-prize{font-size:18px;font-weight:800}
+.notif-prize.multiplier{color:#FF6D00;text-shadow:0 0 10px rgba(255,109,0,.5)}
+.notif-prize.amount{color:#FFD54F;text-shadow:0 0 10px rgba(255,213,79,.5)}
+
+.notif-tier{position:absolute;top:0;left:0;padding:3px 10px 3px 8px;font-size:10px;font-weight:700;
+border-radius:0 0 8px 0;letter-spacing:1px}
+.selected .notif-tier{background:rgba(25,118,210,.8);color:#90CAF9}
+.noble .notif-tier{background:rgba(255,143,0,.8);color:#FFF8E1}
+.legendary .notif-tier{background:rgba(106,27,154,.8);color:#CE93D8}
+.jackpot .notif-tier{background:rgba(211,47,47,.8);color:#FFCDD2}
+
+/* 金幣噴射 */
+.coin-burst{position:fixed;pointer-events:none;z-index:99;width:20px;height:20px;border-radius:50%;
+background:radial-gradient(circle,#FFD700 30%,#FF8F00 100%);box-shadow:0 0 6px rgba(255,215,0,.6);opacity:0}
+.coin-burst.active{animation:coinFly 1.5s ease-out forwards}
+@keyframes coinFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}
+100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.3) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="sunburst"></div>
+<div class="app">
+  <div class="top-bar">
+    <div class="user-info">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div><div class="username">玩家A</div><div class="vip">VIP 5</div></div>
+    </div>
+    <div class="balance">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#FFD54F" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFD54F">$</text></svg>
+      128,500
+    </div>
+  </div>
+  <div class="game-area">
+    <div class="game-placeholder">
+      <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      <span style="font-size:14px">遊戲畫面區域</span>
+    </div>
+  </div>
+</div>
+
+<!-- 大獎通知卡片 -->
+<div class="jackpot-notification selected" id="notif">
+  <div class="notif-tier">精選獎</div>
+  <div class="notif-content">
+    <div class="notif-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    </div>
+    <div class="notif-info">
+      <div class="notif-player"><span class="name">Lucky王</span><span class="vip-badge">VIP 5</span></div>
+      <div class="notif-game">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6 18 6.67 18 7.5 17.33 9 16.5 9z"/></svg>
+        甜蜜聖誕
+      </div>
+      <div class="notif-prize multiplier">388倍</div>
+    </div>
+  </div>
+</div>
+<!-- 設定頁面 -->
+<div class="settings-overlay" id="settingsOverlay" style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center">
+  <div style="width:360px;background:linear-gradient(180deg,#2D1B3D,#1A1025);border-radius:16px;border:1px solid rgba(255,255,255,.1);overflow:hidden">
+    <div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between">
+      <h3 style="font-size:16px;font-weight:700">
+        <svg style="width:16px;height:16px;fill:#fff;vertical-align:middle;margin-right:4px" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z"/></svg>
+        設定
+      </h3>
+      <button onclick="toggleSettings()" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+    </div>
+    <div style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)">
+      <div><div style="font-size:14px">音效</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px">遊戲音效開關</div></div>
+      <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+    </div>
+    <div style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)">
+      <div><div style="font-size:14px">背景音樂</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px">大廳背景音樂</div></div>
+      <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+    </div>
+    <div style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
+      <div><div style="font-size:14px">大獎通知</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px">顯示其他玩家的大獎通知推播</div></div>
+      <div class="toggle on" id="jackpotToggle" onclick="this.classList.toggle('on')"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Demo 控制面板 -->
+<div style="position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(0,0,0,.9);padding:16px 20px;border-top:1px solid rgba(255,255,255,.1)">
+  <h4 style="font-size:13px;color:#FFD54F;margin-bottom:10px">大獎通知 Demo 控制面板</h4>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button onclick="showNotif('selected','精選獎','388倍','multiplier',1000)" style="padding:8px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;color:#fff;background:#1565C0">精選獎</button>
+    <button onclick="showNotif('noble','豪氣獎','1,200倍','multiplier',1500)" style="padding:8px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;color:#fff;background:#FF8F00">豪氣獎</button>
+    <button onclick="showNotif('legendary','傳奇獎','2,500倍','multiplier',2000)" style="padding:8px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;color:#fff;background:#6A1B9A">傳奇獎</button>
+    <button onclick="showNotif('jackpot','彩金獎','89.56M','amount',2000)" style="padding:8px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;color:#fff;background:#D32F2F">彩金獎</button>
+    <button onclick="toggleSettings()" style="padding:8px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;color:#fff;background:rgba(255,255,255,.15)">設定頁</button>
+  </div>
+</div>
+
+<style>
+.toggle{width:48px;height:26px;border-radius:13px;position:relative;background:rgba(255,255,255,.15);cursor:pointer;transition:background .3s}
+.toggle.on{background:#4CAF50}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.toggle.on::after{transform:translateX(22px)}
+</style>
+
+<script>
+const notif=document.getElementById('notif');
+let timer=null;
+const names=['Lucky王','金幣獵人','星運達人','暴富小明','幸運女神'];
+const games=['甜蜜聖誕','財神到','龍虎鬥','水果派對','黃金礦工'];
+const vips=[3,5,7,8,10];
+
+function showNotif(tier,tierName,prize,prizeType,duration){
+  if(timer)clearTimeout(timer);
+  notif.classList.remove('show','selected','noble','legendary','jackpot');
+  notif.classList.add(tier);
+  notif.querySelector('.notif-tier').textContent=tierName;
+  const i=Math.floor(Math.random()*names.length);
+  notif.querySelector('.notif-player .name').textContent=names[i];
+  notif.querySelector('.notif-player .vip-badge').textContent='VIP '+vips[i];
+  notif.querySelector('.notif-game').innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:rgba(255,255,255,.6)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6 18 6.67 18 7.5 17.33 9 16.5 9z"/></svg> '+games[Math.floor(Math.random()*games.length)];
+  const prizeEl=notif.querySelector('.notif-prize');
+  prizeEl.textContent=prize;
+  prizeEl.className='notif-prize '+prizeType;
+  requestAnimationFrame(()=>notif.classList.add('show'));
+  if(tier==='legendary'||tier==='jackpot')spawnCoins();
+  timer=setTimeout(()=>notif.classList.remove('show'),duration);
+}
+
+function spawnCoins(){
+  for(let i=0;i<12;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');c.className='coin-burst';
+      c.style.top=(80+Math.random()*60)+'px';c.style.right=(16+Math.random()*300)+'px';
+      c.style.setProperty('--tx',(Math.random()-.5)*200+'px');
+      c.style.setProperty('--ty',(100+Math.random()*200)+'px');
+      document.body.appendChild(c);
+      requestAnimationFrame(()=>c.classList.add('active'));
+      setTimeout(()=>c.remove(),1600);
+    },i*80);
+  }
+}
+
+function toggleSettings(){document.getElementById('settingsOverlay').style.display=document.getElementById('settingsOverlay').style.display==='flex'?'none':'flex'}
+
+// 自動 demo
+setTimeout(()=>showNotif('selected','精選獎','388倍','multiplier',1000),500);
+setTimeout(()=>showNotif('noble','豪氣獎','1,200倍','multiplier',1500),2500);
+setTimeout(()=>showNotif('legendary','傳奇獎','2,500倍','multiplier',2000),5000);
+setTimeout(()=>showNotif('jackpot','彩金獎','89.56M','amount',2000),8000);
+</script>
+</body>
+</html>
